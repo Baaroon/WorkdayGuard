@@ -1,0 +1,44 @@
+name: WorkdayGuard
+options:
+  bundleIdPrefix: com.zaghajani
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+targets:
+  WorkdayGuard:
+    type: application
+    platform: macOS
+    sources:
+      - WorkdayGuard
+    info:
+      path: WorkdayGuard/Info.plist
+      properties:
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMultipleInstancesProhibited: true
+        LSUIElement: true
+    entitlements:
+      path: WorkdayGuard/WorkdayGuard.entitlements
+      properties:
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.com.zaghajani.WorkdayGuard
+        com.apple.developer.icloud-services:
+          - CloudKit
+        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)com.zaghajani.WorkdayGuard
+        com.apple.security.network.client: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zaghajani.WorkdayGuard
+        PRODUCT_NAME: WorkdayGuard
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        SWIFT_STRICT_CONCURRENCY: complete
+schemes:
+  WorkdayGuard:
+    build:
+      targets:
+        WorkdayGuard: all

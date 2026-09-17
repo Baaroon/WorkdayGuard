@@ -1,0 +1,341 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		070E2512927E5A3A47646F1E /* WorkdayGuardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B149C998F805A7E873AE789 /* WorkdayGuardApp.swift */; };
+		1116648EED8B05DBE09DEA82 /* CalendarDayKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D1B33AC4211B68680CA859 /* CalendarDayKey.swift */; };
+		1974187AFC75C0A605CBBEEC /* WorkDurationFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B6C7066C156996026FF0582 /* WorkDurationFormatter.swift */; };
+		449559597A7C34357B99F7A6 /* ReminderController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6404C610E5775DE5738A9A5 /* ReminderController.swift */; };
+		611C2AEC2301CA514F2ACB1A /* CloudHistorySync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A89F33B67E6E2739E21C5EB /* CloudHistorySync.swift */; };
+		6386B4EDB35449BB8695699F /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0321BF0A5CE1932FC5A96774 /* AppSettings.swift */; };
+		668F453EA43988C506303846 /* ActivityTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 474E9C79A96C1E4CBF226BED /* ActivityTracker.swift */; };
+		699D70EC6901D2B1AED891C0 /* LoginItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 369220FDDDA3B877B49320E9 /* LoginItemController.swift */; };
+		C0CE585CD1F05AABB9F332CC /* MeetingAllowanceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57C21D10F731F1939935D70E /* MeetingAllowanceStore.swift */; };
+		C4B3690DBF268876289D79CC /* DailyLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49D077A40D8DE1C0F359EE74 /* DailyLedger.swift */; };
+		F0FC7D07E65F5DCF5381B43F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D0D3599B7BE613BC0F17F7F /* SettingsView.swift */; };
+		F66BEC60A418C28A691D3870 /* LedgerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD5998F7F97CD1F32894E8AE /* LedgerStore.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0321BF0A5CE1932FC5A96774 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		29A38136E5EDEDCE042787CA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		369220FDDDA3B877B49320E9 /* LoginItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemController.swift; sourceTree = "<group>"; };
+		37D1B33AC4211B68680CA859 /* CalendarDayKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarDayKey.swift; sourceTree = "<group>"; };
+		3B149C998F805A7E873AE789 /* WorkdayGuardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkdayGuardApp.swift; sourceTree = "<group>"; };
+		4558D09D4C7A43273B2DB30C /* WorkdayGuard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WorkdayGuard.entitlements; sourceTree = "<group>"; };
+		474E9C79A96C1E4CBF226BED /* ActivityTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityTracker.swift; sourceTree = "<group>"; };
+		49D077A40D8DE1C0F359EE74 /* DailyLedger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyLedger.swift; sourceTree = "<group>"; };
+		57C21D10F731F1939935D70E /* MeetingAllowanceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingAllowanceStore.swift; sourceTree = "<group>"; };
+		5B6C7066C156996026FF0582 /* WorkDurationFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkDurationFormatter.swift; sourceTree = "<group>"; };
+		6D0D3599B7BE613BC0F17F7F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		8A89F33B67E6E2739E21C5EB /* CloudHistorySync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudHistorySync.swift; sourceTree = "<group>"; };
+		A96EB4693890C6066F7B85B9 /* WorkdayGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WorkdayGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D6404C610E5775DE5738A9A5 /* ReminderController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderController.swift; sourceTree = "<group>"; };
+		DD5998F7F97CD1F32894E8AE /* LedgerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerStore.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		46FD84961D863B939EAEC7C3 = {
+			isa = PBXGroup;
+			children = (
+				60F3237F7B621E4AFDC19F95 /* WorkdayGuard */,
+				FC6CB2B13813B27452E6873A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		60F3237F7B621E4AFDC19F95 /* WorkdayGuard */ = {
+			isa = PBXGroup;
+			children = (
+				474E9C79A96C1E4CBF226BED /* ActivityTracker.swift */,
+				0321BF0A5CE1932FC5A96774 /* AppSettings.swift */,
+				37D1B33AC4211B68680CA859 /* CalendarDayKey.swift */,
+				8A89F33B67E6E2739E21C5EB /* CloudHistorySync.swift */,
+				49D077A40D8DE1C0F359EE74 /* DailyLedger.swift */,
+				29A38136E5EDEDCE042787CA /* Info.plist */,
+				DD5998F7F97CD1F32894E8AE /* LedgerStore.swift */,
+				369220FDDDA3B877B49320E9 /* LoginItemController.swift */,
+				57C21D10F731F1939935D70E /* MeetingAllowanceStore.swift */,
+				D6404C610E5775DE5738A9A5 /* ReminderController.swift */,
+				6D0D3599B7BE613BC0F17F7F /* SettingsView.swift */,
+				4558D09D4C7A43273B2DB30C /* WorkdayGuard.entitlements */,
+				3B149C998F805A7E873AE789 /* WorkdayGuardApp.swift */,
+				5B6C7066C156996026FF0582 /* WorkDurationFormatter.swift */,
+			);
+			path = WorkdayGuard;
+			sourceTree = "<group>";
+		};
+		FC6CB2B13813B27452E6873A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A96EB4693890C6066F7B85B9 /* WorkdayGuard.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AD351E577218995E4CF981F4 /* WorkdayGuard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8ADD2B51C99A9E5DAA0CA533 /* Build configuration list for PBXNativeTarget "WorkdayGuard" */;
+			buildPhases = (
+				9F5D7D4C6A2D0214FC37B2D3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WorkdayGuard;
+			packageProductDependencies = (
+			);
+			productName = WorkdayGuard;
+			productReference = A96EB4693890C6066F7B85B9 /* WorkdayGuard.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4F5791A5A83DA7DCD0581DD1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					AD351E577218995E4CF981F4 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 734812C6DCBC8A182669DABB /* Build configuration list for PBXProject "WorkdayGuard" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 46FD84961D863B939EAEC7C3;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FC6CB2B13813B27452E6873A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AD351E577218995E4CF981F4 /* WorkdayGuard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9F5D7D4C6A2D0214FC37B2D3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				668F453EA43988C506303846 /* ActivityTracker.swift in Sources */,
+				6386B4EDB35449BB8695699F /* AppSettings.swift in Sources */,
+				1116648EED8B05DBE09DEA82 /* CalendarDayKey.swift in Sources */,
+				611C2AEC2301CA514F2ACB1A /* CloudHistorySync.swift in Sources */,
+				C4B3690DBF268876289D79CC /* DailyLedger.swift in Sources */,
+				F66BEC60A418C28A691D3870 /* LedgerStore.swift in Sources */,
+				699D70EC6901D2B1AED891C0 /* LoginItemController.swift in Sources */,
+				C0CE585CD1F05AABB9F332CC /* MeetingAllowanceStore.swift in Sources */,
+				449559597A7C34357B99F7A6 /* ReminderController.swift in Sources */,
+				F0FC7D07E65F5DCF5381B43F /* SettingsView.swift in Sources */,
+				1974187AFC75C0A605CBBEEC /* WorkDurationFormatter.swift in Sources */,
+				070E2512927E5A3A47646F1E /* WorkdayGuardApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		504B7DCE068A5AA905110F78 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		5A82A96CF0D4EB0F373673C0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WorkdayGuard/WorkdayGuard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = WorkdayGuard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zaghajani.WorkdayGuard;
+				PRODUCT_NAME = WorkdayGuard;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Debug;
+		};
+		5B18CEB29A8B2D7695EB0B57 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		8EC313D8760341DBD8D53E3D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WorkdayGuard/WorkdayGuard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = WorkdayGuard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zaghajani.WorkdayGuard;
+				PRODUCT_NAME = WorkdayGuard;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		734812C6DCBC8A182669DABB /* Build configuration list for PBXProject "WorkdayGuard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				504B7DCE068A5AA905110F78 /* Debug */,
+				5B18CEB29A8B2D7695EB0B57 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8ADD2B51C99A9E5DAA0CA533 /* Build configuration list for PBXNativeTarget "WorkdayGuard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A82A96CF0D4EB0F373673C0 /* Debug */,
+				8EC313D8760341DBD8D53E3D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4F5791A5A83DA7DCD0581DD1 /* Project object */;
+}
