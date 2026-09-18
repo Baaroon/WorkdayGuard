@@ -48,12 +48,19 @@ final class ActivityTracker: ObservableObject {
 
         reminderController.requestAuthorization()
         observeSystemState()
-        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+        let tickTimer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 self?.tick()
             }
         }
+        RunLoop.main.add(tickTimer, forMode: .common)
+        timer = tickTimer
+#if WORKDAYGUARD_LOCAL
+        iCloudStatus = "Disabled in local build"
+#else
         syncICloudHistoryIfNeeded(at: Date())
+#endif
+        evaluateReminders(at: Date())
     }
 
     func stop() {
@@ -68,22 +75,22 @@ final class ActivityTracker: ObservableObject {
 
     func setTodayMeetingDuration(_ duration: TimeInterval) {
         guard let meetingAllowanceStore else { return }
-        let previousCommittedTime = todayTotal + todayMeetingDuration
 
         do {
             try meetingAllowanceStore.setDuration(duration, on: Date())
             todayMeetingDuration = meetingAllowanceStore.duration(on: Date())
             persistenceError = nil
-            sendReminders(
-                previousCommittedTime: previousCommittedTime,
-                currentCommittedTime: todayTotal + todayMeetingDuration
-            )
+            evaluateReminders(at: Date())
         } catch {
             persistenceError = error.localizedDescription
         }
     }
 
     func syncICloudHistory() {
+#if WORKDAYGUARD_LOCAL
+        iCloudStatus = "Disabled in local build"
+        return
+#endif
         guard !isICloudSyncInProgress else { return }
         guard let store else {
             iCloudStatus = "Local history unavailable"
@@ -139,11 +146,11 @@ final class ActivityTracker: ObservableObject {
         guard shouldCount, elapsed > 0 else {
             todayTotal = store.ledger.total(on: now)
             refreshHistoryIfNeeded(at: now)
+            evaluateReminders(at: now)
             return
         }
 
         let previousTotal = store.ledger.total(on: now)
-        let previousCommittedTime = previousTotal + todayMeetingDuration
         store.add(DateInterval(start: now.addingTimeInterval(-elapsed), end: now))
         todayTotal = store.ledger.total(on: now)
         if Int(previousTotal / 60) != Int(todayTotal / 60) {
@@ -152,14 +159,12 @@ final class ActivityTracker: ObservableObject {
             refreshHistoryIfNeeded(at: now)
         }
         unsavedDuration += elapsed
-        sendReminders(
-            previousCommittedTime: previousCommittedTime,
-            currentCommittedTime: todayTotal + todayMeetingDuration
-        )
 
         if unsavedDuration >= 30 {
             persist()
         }
+
+        evaluateReminders(at: now)
     }
 
     private var idleDuration: TimeInterval {
@@ -167,27 +172,39 @@ final class ActivityTracker: ObservableObject {
         return CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: anyInput)
     }
 
-    private func sendReminders(
-        previousCommittedTime: TimeInterval,
-        currentCommittedTime: TimeInterval
-    ) {
+    private func evaluateReminders(at date: Date) {
         let defaults = UserDefaults.standard
+        let dayKey = CalendarDayKey.value(for: date)
         let goal = defaults.double(forKey: AppSettings.dailyGoalHours) * 3_600
         let warning = max(goal - defaults.double(forKey: AppSettings.warningMinutes) * 60, 0)
+        let committedTime = todayTotal + todayMeetingDuration
+        let warningSentKey = AppSettings.reminderWarningSentKey(for: dayKey)
+        let goalSentKey = AppSettings.reminderGoalSentKey(for: dayKey)
 
-        if previousCommittedTime < warning, currentCommittedTime >= warning {
+        if committedTime >= warning, !defaults.bool(forKey: warningSentKey) {
             reminderController.sendWarning(
                 activeTime: todayTotal,
                 meetingTime: todayMeetingDuration,
                 goal: goal
-            )
+            ) { [warningSentKey] delivered in
+                guard delivered else { return }
+                Task { @MainActor in
+                    UserDefaults.standard.set(true, forKey: warningSentKey)
+                }
+            }
         }
-        if previousCommittedTime < goal, currentCommittedTime >= goal {
+
+        if committedTime >= goal, !defaults.bool(forKey: goalSentKey) {
             reminderController.sendGoalReached(
                 activeTime: todayTotal,
                 meetingTime: todayMeetingDuration,
                 goal: goal
-            )
+            ) { [goalSentKey] delivered in
+                guard delivered else { return }
+                Task { @MainActor in
+                    UserDefaults.standard.set(true, forKey: goalSentKey)
+                }
+            }
         }
     }
 
@@ -200,6 +217,9 @@ final class ActivityTracker: ObservableObject {
     }
 
     private func syncICloudHistoryIfNeeded(at date: Date) {
+#if WORKDAYGUARD_LOCAL
+        return
+#endif
         let syncDay = CalendarDayKey.value(for: date)
         let lastSyncDay = UserDefaults.standard.string(forKey: AppSettings.lastICloudSyncDay)
 

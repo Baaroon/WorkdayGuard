@@ -1,3 +1,23 @@
+import Foundation
+
+#if WORKDAYGUARD_LOCAL
+
+enum CloudHistorySyncError: LocalizedError {
+    case disabledInLocalBuild
+
+    var errorDescription: String? {
+        "iCloud sync is disabled in local builds."
+    }
+}
+
+actor CloudHistorySync {
+    func synchronize(localTotals: [String: TimeInterval]) async throws -> [String: TimeInterval] {
+        throw CloudHistorySyncError.disabledInLocalBuild
+    }
+}
+
+#else
+
 import CloudKit
 import Foundation
 
@@ -109,3 +129,5 @@ actor CloudHistorySync {
         }
     }
 }
+
+#endif

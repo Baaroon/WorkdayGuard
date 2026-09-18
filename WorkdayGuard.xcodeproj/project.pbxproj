@@ -35,6 +35,7 @@
 		6D0D3599B7BE613BC0F17F7F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		8A89F33B67E6E2739E21C5EB /* CloudHistorySync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudHistorySync.swift; sourceTree = "<group>"; };
 		A96EB4693890C6066F7B85B9 /* WorkdayGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WorkdayGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ACDC9EB3DB8DDFD2DE3878B2 /* WorkdayGuard-Local.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "WorkdayGuard-Local.entitlements"; sourceTree = "<group>"; };
 		D6404C610E5775DE5738A9A5 /* ReminderController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderController.swift; sourceTree = "<group>"; };
 		DD5998F7F97CD1F32894E8AE /* LedgerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -62,6 +63,7 @@
 				57C21D10F731F1939935D70E /* MeetingAllowanceStore.swift */,
 				D6404C610E5775DE5738A9A5 /* ReminderController.swift */,
 				6D0D3599B7BE613BC0F17F7F /* SettingsView.swift */,
+				ACDC9EB3DB8DDFD2DE3878B2 /* WorkdayGuard-Local.entitlements */,
 				4558D09D4C7A43273B2DB30C /* WorkdayGuard.entitlements */,
 				3B149C998F805A7E873AE789 /* WorkdayGuardApp.swift */,
 				5B6C7066C156996026FF0582 /* WorkDurationFormatter.swift */,
@@ -153,6 +155,69 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
+		0DFA7E2E6A42B2E5B1A22F19 /* Debug-iCloud */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = "Debug-iCloud";
+		};
 		504B7DCE068A5AA905110F78 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -220,9 +285,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = WorkdayGuard/WorkdayGuard.entitlements;
+				CODE_SIGN_ENTITLEMENTS = "WorkdayGuard/WorkdayGuard-Local.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = DU2HSAXPG7;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = WorkdayGuard/Info.plist;
@@ -233,6 +299,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.zaghajani.WorkdayGuard;
 				PRODUCT_NAME = WorkdayGuard;
 				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = WORKDAYGUARD_LOCAL;
 				SWIFT_STRICT_CONCURRENCY = complete;
 			};
 			name = Debug;
@@ -297,9 +364,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = WorkdayGuard/WorkdayGuard.entitlements;
+				CODE_SIGN_ENTITLEMENTS = "WorkdayGuard/WorkdayGuard-Local.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = DU2HSAXPG7;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = WorkdayGuard/Info.plist;
@@ -314,6 +382,28 @@
 			};
 			name = Release;
 		};
+		9547F6BD9AA952E59A3D18F8 /* Debug-iCloud */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "WorkdayGuard/WorkdayGuard-Local.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = DU2HSAXPG7;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = WorkdayGuard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zaghajani.WorkdayGuard;
+				PRODUCT_NAME = WorkdayGuard;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = "Debug-iCloud";
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -321,6 +411,7 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				504B7DCE068A5AA905110F78 /* Debug */,
+				0DFA7E2E6A42B2E5B1A22F19 /* Debug-iCloud */,
 				5B18CEB29A8B2D7695EB0B57 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
@@ -330,6 +421,7 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5A82A96CF0D4EB0F373673C0 /* Debug */,
+				9547F6BD9AA952E59A3D18F8 /* Debug-iCloud */,
 				8EC313D8760341DBD8D53E3D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;

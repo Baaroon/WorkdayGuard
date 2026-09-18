@@ -9,21 +9,10 @@ struct WorkdayGuardApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            Text("Today: \(tracker.formattedTodayTotal)")
-            Text(tracker.isCounting ? "Tracking active time" : "Paused")
-                .foregroundStyle(.secondary)
-            if tracker.todayMeetingDuration > 0 {
-                Text(
-                    "Meetings reserved: \(WorkDurationFormatter.hoursAndMinutes(tracker.todayMeetingDuration))"
-                )
-            }
-            Divider()
-            SettingsLink {
-                Label("Settings…", systemImage: "gearshape")
-            }
-            Button("Quit WorkdayGuard") {
-                NSApplication.shared.terminate(nil)
-            }
+            MenuBarMenu(
+                loginItemController: loginItemController,
+                tracker: tracker
+            )
         } label: {
             Text("👩🏻‍💻 \(tracker.formattedTodayTotal)")
                 .monospacedDigit()
@@ -34,8 +23,73 @@ struct WorkdayGuardApp: App {
                 loginItemController: loginItemController,
                 tracker: tracker
             )
+            .background(SettingsWindowAccessor())
         }
     }
+}
+
+private struct MenuBarMenu: View {
+    @Environment(\.openSettings) private var openSettings
+    @ObservedObject var loginItemController: LoginItemController
+    @ObservedObject var tracker: ActivityTracker
+
+    var body: some View {
+        Text("Today: \(tracker.formattedTodayTotal)")
+        Text(tracker.isCounting ? "Tracking active time" : "Paused")
+            .foregroundStyle(.secondary)
+        if tracker.todayMeetingDuration > 0 {
+            Text(
+                "Meetings reserved: \(WorkDurationFormatter.hoursAndMinutes(tracker.todayMeetingDuration))"
+            )
+        }
+        Divider()
+        Button {
+            SettingsPresenter.open(openSettings: openSettings)
+        } label: {
+            Label("Settings…", systemImage: "gearshape")
+        }
+        Button("Quit WorkdayGuard") {
+            NSApplication.shared.terminate(nil)
+        }
+    }
+}
+
+private enum SettingsPresenter {
+    @MainActor
+    static func open(openSettings: OpenSettingsAction) {
+        NSApp.activate(ignoringOtherApps: true)
+        openSettings()
+        bringSettingsWindowToFront()
+    }
+
+    @MainActor
+    static func bringSettingsWindowToFront() {
+        guard let window = settingsWindow else { return }
+        window.collectionBehavior.insert(.moveToActiveSpace)
+        window.makeKeyAndOrderFront(nil)
+        window.orderFrontRegardless()
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    @MainActor
+    private static var settingsWindow: NSWindow? {
+        NSApp.windows.first { window in
+            window.identifier?.rawValue == "com.apple.SwiftUI.Settings"
+                || window.title.localizedCaseInsensitiveContains("settings")
+        }
+    }
+}
+
+private struct SettingsWindowAccessor: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView()
+        Task { @MainActor in
+            SettingsPresenter.bringSettingsWindowToFront()
+        }
+        return view
+    }
+
+    func updateNSView(_ nsView: NSView, context: Context) {}
 }
 
 @MainActor
